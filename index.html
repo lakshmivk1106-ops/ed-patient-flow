@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive emergency department operations dashboard using reproducible synthetic data.">
+<title>ED Patient Flow Dashboard</title><link rel="stylesheet" href="./styles.css"><script src="./analysis.js" defer></script><script src="./app.js" defer></script></head>
+<body><main>
+<header><a class="brand" id="portfolio" href="https://venkata-lakshmi-analytics.netlify.app/#projects">VLK / Analytics Lab</a><span class="badge">Synthetic data</span></header>
+<section class="hero" aria-labelledby="title"><p class="eyebrow">Hospital operations</p><h1 id="title">ED Patient Flow<span>.</span></h1><p>Explore when waits build up and how completed visits vary across shifts at two fictional emergency departments.</p></section>
+<form class="panel controls" id="filters">
+<label>Facility <select id="facility"><option value="all">All facilities</option><option>North</option><option>Central</option></select></label>
+<label>Arrival shift <select id="shift"><option value="all">All shifts</option><option>Day</option><option>Evening</option><option>Night</option></select></label>
+<label>Reporting window <select id="period"><option value="28">Jan 4–31, 2026</option><option value="14">Jan 18–31, 2026</option><option value="7">Jan 25–31, 2026</option></select></label>
+<button id="export" type="button">Download filtered CSV</button>
+</form>
+<section id="results" aria-labelledby="result-title"><h2 id="result-title" class="sr-only">Filtered results</h2><p class="context" id="context" role="status"></p>
+<div class="kpis">
+<div class="panel stat"><span>Arrivals</span><strong id="arrivals">—</strong><small>All encounters in this view</small></div>
+<div class="panel stat"><span>Completed visits</span><strong id="completed">—</strong><small>Grouped by arrival date</small></div>
+<div class="panel stat"><span>Median wait</span><strong id="wait">—</strong><small>Arrival to clinician, seen visits only</small></div>
+<div class="panel stat"><span>Left before seen</span><strong id="left">—</strong><small>Share of all arrivals</small></div>
+</div>
+<div class="panel chart"><div class="chart-head"><div><p class="eyebrow">Trend by arrival date</p><h2>Daily arrivals and completions</h2></div><div class="legend"><span class="swatch arrival"></span>Arrivals <span class="swatch completed"></span>Completed</div></div>
+<div id="chart" aria-hidden="true"></div>
+<details><summary>Read the chart as a table</summary><div class="table-wrap"><table><caption>Daily encounter counts and median waits</caption><thead><tr><th scope="col">Arrival date</th><th scope="col">Arrivals</th><th scope="col">Completed</th><th scope="col">Median wait</th></tr></thead><tbody id="daily"></tbody></table></div></details>
+</div>
+<div class="panel method"><h2>About the metrics</h2><p>“Completed” counts visits that reached a recorded departure after clinician contact, grouped by arrival date rather than departure date. Wait percentiles exclude encounters that ended before clinician contact.</p><p><strong>90th-percentile wait:</strong> <span id="p90">—</span>. This synthetic demonstration is not a real hospital report or a clinical decision tool.</p></div>
+</section></main></body></html>
