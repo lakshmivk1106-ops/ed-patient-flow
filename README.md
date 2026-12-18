@@ -18,3 +18,13 @@ Choose one or both fictional ED facilities, an arrival shift, and a date range. 
 - The generator intentionally makes busy shifts more likely to have long waits. A dashboard pattern is an artifact of the simulation and cannot establish causality or describe a real facility.
 
 `analysis.js` contains synthetic generation and pure aggregation functions. `app.js` binds the filters, renders the data, and exports the selected cohort. `test.cjs` checks calculations and exercises the dashboard’s script entry point with a minimal DOM stand-in; it is not a substitute for browser visual QA.
+
+## Workflow
+```mermaid
+flowchart LR
+  A["Seed synthetic encounters"] --> B["Filter by facility, shift, date"]
+  B --> C["All arrivals: volume and left-before-seen rate"]
+  B --> D["Seen visits: median and P90 wait"]
+  C --> E["Dashboard cards, daily table, and CSV"]
+  D --> E
+```
